@@ -25,6 +25,15 @@ FetchContent_MakeAvailable(lodepng)
 add_library(lodepng STATIC ${lodepng_SOURCE_DIR}/lodepng.cpp)
 target_include_directories(lodepng PUBLIC ${lodepng_SOURCE_DIR})
 
+# stb_image_write writes our JPEG files; stb_image is used by tests to read them back.
+# Both are single-header libraries with no CMake project.
+FetchContent_Declare(
+  stb
+  GIT_REPOSITORY https://github.com/nothings/stb.git
+  GIT_TAG        master
+)
+FetchContent_MakeAvailable(stb)
+
 # All real code lives in a library so that tests and the app share it.
 add_library(raytracer_core
   src/math/vector.cpp
@@ -35,11 +44,13 @@ add_library(raytracer_core
   src/render/trace.cpp
   src/image/image.cpp
   src/output/png_saver.cpp
+  src/output/jpeg_saver.cpp
+  src/output/stb_impl.cpp
   src/material/material.cpp
   src/geometry/plane.cpp
   src/geometry/triangle.cpp
   src/scene/scene.cpp)
-target_include_directories(raytracer_core PUBLIC src)
+target_include_directories(raytracer_core PUBLIC src ${stb_SOURCE_DIR})
 target_link_libraries(raytracer_core PRIVATE raytracer_warnings lodepng)
 
 # Main executable

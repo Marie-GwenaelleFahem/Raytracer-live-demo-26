@@ -16,6 +16,7 @@ add_executable(raytracer_tests
   render/test_trace.cpp
   image/test_image.cpp
   output/test_png_saver.cpp
+  output/test_jpeg_saver.cpp
   material/test_material.cpp
   geometry/test_plane.cpp
   geometry/test_triangle.cpp
