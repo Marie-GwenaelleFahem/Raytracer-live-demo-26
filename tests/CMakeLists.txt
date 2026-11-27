@@ -18,6 +18,7 @@ add_executable(raytracer_tests
   output/test_png_saver.cpp
   material/test_material.cpp
   geometry/test_plane.cpp
+  geometry/test_triangle.cpp
   scene/test_scene.cpp
 )
 target_include_directories(raytracer_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
