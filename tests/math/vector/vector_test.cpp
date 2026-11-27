@@ -55,4 +55,10 @@ TEST_CASE("normalised keeps the direction and gives length 1", "[vector]") {
     REQUIRE_THAT(Vector(3, 4, 12).normalised().length(), WithinAbs(1, tolerance));
 }
 
+TEST_CASE("cross product of unit axes follows the right-hand rule", "[vector]") {
+    requireVectorsEqual(Vector(1, 0, 0).cross(Vector(0, 1, 0)), Vector(0, 0, 1));
+    requireVectorsEqual(Vector(0, 1, 0).cross(Vector(0, 0, 1)), Vector(1, 0, 0));
+    requireVectorsEqual(Vector(1, 0, 0).cross(Vector(0, 0, 1)), Vector(0, -1, 0));
+}
+
 using Catch::Matchers::WithinAbs;
